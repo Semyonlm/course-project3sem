@@ -5,64 +5,67 @@
 #include "reader.hpp"
 #include <iostream>
 #include <memory>
+#include <vector>
 #include <windows.h> 
 #include "Sale.hpp"
+#include "Price.hpp"
+#include "Catalog.hpp"
+#include "Utils.hpp"
 using namespace bookstore;
 
-void ProcessSale(ISellable& item, int quantity) {
-    try {
-        item.Sell(quantity);
-    }
-    catch (const OutOfStockException& e) {
-        std::cout << "Ошибка магазина: " << e.what() << "\n";
-    }
-    catch (const std::exception& e) {
-        std::cout << "Неизвестная ошибка: " << e.what() << "\n";
-    }
-}
-void DemoPolymorphism() {
-    std::cout << "\nЛР 5: Полиморфизм и Исключения\n";
-    auto author = std::make_shared<Author>("Дж. Роулинг");
-    std::cout << "\n1. Раннее и позднее связывание\n";
-    std::unique_ptr<BaseProduct> product = std::make_unique<PaperBook>("Гарри Поттер", author, 1000.0, 2);
-
-    std::cout << "Раннее связывание (GetKind): " << product->GetKind() << "\n";
-    std::cout << "Позднее связывание (Describe): " << product->Describe() << "\n";
-
-    std::cout << "\n2. Проверка типа dynamic_cast\n";
-    if (auto* sellable = dynamic_cast<ISellable*>(product.get())) {
-        std::cout << "Объект реализует ISellable, его можно продать.\n";
-    }
-    else {
-        std::cout << "Объект НЕ реализует ISellable.\n";
-    }
-
-    std::cout << "\n3. Демонстрация исключений\n";
-    if (auto* sellable = dynamic_cast<ISellable*>(product.get())) {
-        std::cout << "Пытаемся продать 1 шт...\n";
-        ProcessSale(*sellable, 1);
-
-        std::cout << "Пытаемся продать еще 2 шт...\n";
-        ProcessSale(*sellable, 2); 
-    }
-    else {
-        std::cout << "Этот объект нельзя продать (не реализует ISellable).\n";
-    }
-
-    std::cout << "\n4. Динамическое конфигурирование\n";
-    auto ebook = std::make_shared<EBook>("Гарри Поттер (электронная)", author, 500.0, 2.5);
-
-    Sale sale(ebook, std::make_unique<NoDiscount>());
-    sale.PrintFinalPrice();
-
-    sale.SetPolicy(std::make_unique<StudentDiscount>());
-    sale.PrintFinalPrice();
-}
 
 int main() {
     SetConsoleOutputCP(65001);
     SetConsoleCP(65001);
     setlocale(LC_ALL, "Russian");
-    DemoPolymorphism();
+    std::cout << "ЛР 6: Статический полиморфизм\n";
+    auto author = std::make_shared<Author>("Дж. Роулинг");
+
+    std::cout << "\n1. Перегрузка операторов\n";
+    Price basePrice(1000, 50); 
+    Price tax(200, 00);
+    Price total = basePrice + tax; 
+    Price totalWithCopies = total * 3;
+    std::cout << "Базовая цена: " << basePrice << "\n";
+    std::cout << "Цена с налогом: " << total << "\n";
+    std::cout << "За 3 шт: " << totalWithCopies << "\n";
+
+    if (basePrice < tax) {
+        std::cout << "Базовая цена дешевле налога\n";
+    }
+    else {
+        std::cout << "Налог дешевле базовой цены (сравнение <=> работает!)\n";
+    }
+
+    std::cout << "\n2. Перегрузка функций\n";
+    auto p1 = std::make_shared<PaperBook>("Гарри Поттер", author, 1000.0, 5);
+    auto p2 = std::make_shared<EBook>("Ведьмак (электронный)", author, 500.0, 2.5);
+    std::vector<std::shared_ptr<BaseProduct>> shop = { p1, p2 };
+
+    auto foundByTitle = Find(shop, "Гарри Поттер"); 
+    auto foundById = Find(shop, 2); 
+
+    if (foundByTitle) std::cout << "Найдено по названию: " << *foundByTitle << "\n";
+    if (foundById) std::cout << "Найдено по ID: " << *foundById << "\n";
+
+    std::cout << "\n3. Шаблонная функция\n";
+    std::cout << "Процент (int): " << CalculatePercent(3, 12) << "%\n";  
+    std::cout << "Процент (double): " << CalculatePercent(1.5, 6.0) << "%\n";
+
+    std::cout << "\n4. Шаблонный класс (Catalog)\n";
+    Catalog<PaperBook> paperBooks;
+    paperBooks.Add(p1);
+
+    Catalog<BaseProduct> generalCatalog;
+    generalCatalog.Add(p2);
+
+    std::cout << "Каталог бумажных книг до переноса:\n";
+    paperBooks.PrintAll();
+
+    paperBooks.TransferTo(generalCatalog);
+
+    std::cout << "Общий каталог после переноса:\n";
+    generalCatalog.PrintAll();
+
     return 0;
 }
