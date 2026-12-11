@@ -1,4 +1,4 @@
-#pragma once
+п»ї#pragma once
 #include <vector>
 #include <map>
 #include <array>
@@ -38,14 +38,14 @@ namespace bookstore {
                 return left->GetPrice() < right->GetPrice();
                 });
 
-            std::cout << "Каталог, отсортированный по цене\n";
+            std::cout << "РљР°С‚Р°Р»РѕРі, РѕС‚СЃРѕСЂС‚РёСЂРѕРІР°РЅРЅС‹Р№ РїРѕ С†РµРЅРµ\n";
             for (const auto& item : m_catalog) {
                 std::cout << item->GetTitle() << " : " << item->GetPrice() << "\n";
             }
         }
 
         void PrintAvailableProducts() {
-            std::cout << "Доступные к продаже товары\n";
+            std::cout << "Р”РѕСЃС‚СѓРїРЅС‹Рµ Рє РїСЂРѕРґР°Р¶Рµ С‚РѕРІР°СЂС‹\n";
             for (const auto& item : m_catalog) {
                 if (auto sellable = dynamic_cast<ISellable*>(item.get())) {
                     if (sellable->IsAvailable()) {
@@ -59,13 +59,13 @@ namespace bookstore {
             std::visit([](const auto& p) {
                 using T = std::decay_t<decltype(p)>;
                 if constexpr (std::is_same_v<T, Cash>) {
-                    std::cout << "Оплачено наличными: " << p.amount << "\n";
+                    std::cout << "РћРїР»Р°С‡РµРЅРѕ РЅР°Р»РёС‡РЅС‹РјРё: " << p.amount << "\n";
                 }
                 else if constexpr (std::is_same_v<T, Card>) {
-                    std::cout << "Оплачено картой *" << p.lastDigits << ": " << p.amount << "\n";
+                    std::cout << "РћРїР»Р°С‡РµРЅРѕ РєР°СЂС‚РѕР№ *" << p.lastDigits << ": " << p.amount << "\n";
                 }
                 else if constexpr (std::is_same_v<T, BonusPoints>) {
-                    std::cout << "Списано бонусов: " << p.points << "\n";
+                    std::cout << "РЎРїРёСЃР°РЅРѕ Р±РѕРЅСѓСЃРѕРІ: " << p.points << "\n";
                 }
                 }, payment);
         }
