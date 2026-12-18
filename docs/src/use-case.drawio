@@ -1,0 +1,102 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="fzcDU1CxvBFEIyxluDAJ">
+    <mxGraphModel dx="1190" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;fontStyle=1;fontSize=14;fillColor=none;strokeWidth=2;" value="Интернет-магазин книг с рекомендациями" vertex="1">
+          <mxGeometry height="610" width="560" x="200" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_reader" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Читатель" vertex="1">
+          <mxGeometry height="60" width="30" x="50" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="actor_admin" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="Администратор" vertex="1">
+          <mxGeometry height="60" width="30" x="820" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Просмотреть каталог книг" vertex="1">
+          <mxGeometry height="40" width="200" x="230" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Оценить книгу" vertex="1">
+          <mxGeometry height="40" width="200" x="230" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Добавить книгу в избранное" vertex="1">
+          <mxGeometry height="40" width="200" x="230" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Оформить покупку книги" vertex="1">
+          <mxGeometry height="40" width="200" x="230" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Получить персональные рекомендации" vertex="1">
+          <mxGeometry height="40" width="200" x="230" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Добавить книгу в каталог" vertex="1">
+          <mxGeometry height="40" width="200" x="500" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uc7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Изменить наличие книги" vertex="1">
+          <mxGeometry height="40" width="200" x="500" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="uc8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Снять книгу с продажи" vertex="1">
+          <mxGeometry height="40" width="200" x="500" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_inc" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Проверить доступность книги к продаже" vertex="1">
+          <mxGeometry height="45" width="180" x="480" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ext1" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Отклонить покупку из-за отсутствия на складе" vertex="1">
+          <mxGeometry height="45" width="220" x="220" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="uc_ext2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Сообщить о недостатке данных для рекомендаций" vertex="1">
+          <mxGeometry height="40" width="220" x="220" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r1" edge="1" parent="1" source="actor_reader" style="endArrow=none;html=1;rounded=0;" target="uc1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r2" edge="1" parent="1" source="actor_reader" style="endArrow=none;html=1;rounded=0;" target="uc2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r3" edge="1" parent="1" source="actor_reader" style="endArrow=none;html=1;rounded=0;" target="uc3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r4" edge="1" parent="1" source="actor_reader" style="endArrow=none;html=1;rounded=0;" target="uc4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_r5" edge="1" parent="1" source="actor_reader" style="endArrow=none;html=1;rounded=0;" target="uc5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a1" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;rounded=0;" target="uc6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a2" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;rounded=0;" target="uc7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_a3" edge="1" parent="1" source="actor_admin" style="endArrow=none;html=1;rounded=0;" target="uc8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc1" edge="1" parent="1" source="uc4" style="endArrow=open;dashed=1;html=1;rounded=0;dashPattern=8 8;labelBackgroundColor=#ffffff;" target="uc_inc" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="inc2" edge="1" parent="1" source="uc5" style="endArrow=open;dashed=1;html=1;rounded=0;dashPattern=8 8;labelBackgroundColor=#ffffff;" target="uc_inc" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext1" edge="1" parent="1" source="uc_ext1" style="endArrow=open;dashed=1;html=1;rounded=0;dashPattern=8 8;labelBackgroundColor=#ffffff;" target="uc4" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ext2" edge="1" parent="1" source="uc_ext2" style="endArrow=open;dashed=1;html=1;rounded=0;dashPattern=8 8;labelBackgroundColor=#ffffff;" target="uc5" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="kGP2FUwmSWDoRxA6lvrP-3" edge="1" parent="1" source="note_ext1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;flowAnimation=0;dashed=1;" target="uc_ext1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_ext1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fontSize=11;" value="condition: {доступное количество экземпляров меньше запрошенного}&#xa;extension point: проверка складского наличия" vertex="1">
+          <mxGeometry height="80" width="180" x="10" y="502.5" as="geometry" />
+        </mxCell>
+        <mxCell id="kGP2FUwmSWDoRxA6lvrP-5" edge="1" parent="1" source="kGP2FUwmSWDoRxA6lvrP-4" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.051;entryY=0.421;entryDx=0;entryDy=0;entryPerimeter=0;dashed=1;" target="uc_ext2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="100" y="360" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kGP2FUwmSWDoRxA6lvrP-4" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fontSize=11;" value="&lt;div&gt;condition: {у читателя нет покупок, оценок и жанровых предпочтений}&lt;/div&gt;&lt;div&gt;extension point: проверка истории читателя&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="180" x="10" y="400" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
