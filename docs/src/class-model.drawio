@@ -1,0 +1,154 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="Ttv9t-QehXJBMlL11SnW">
+    <mxGraphModel dx="1432" dy="826" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Reader" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;b&gt;Reader&lt;/b&gt;&lt;hr&gt;- m_name: string&lt;br&gt;- m_recommendations: RecommendationList&lt;br&gt;- m_purchasedTitles: string[]&lt;br&gt;- m_hasActivity: bool&lt;hr&gt;+ RateBook(book: Book, rating: int): void&lt;br&gt;+ BuyBook(book: shared_ptr&amp;lt;Book&amp;gt;): bool&lt;br&gt;+ RequestRecommendations(): void&lt;br&gt;+ PrintStatus(): void&lt;br&gt;+ IsPurchased(title: string): bool" vertex="1">
+          <mxGeometry height="190" width="260" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note_reader" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="Ограничение: {оценка книги — целое число от 1 до 5}" vertex="1">
+          <mxGeometry height="50" width="260" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="Administrator" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;b&gt;Administrator&lt;/b&gt;&lt;hr&gt;- m_name: string&lt;hr&gt;+ AddBook(book: Book): void&lt;br&gt;+ WithdrawFromSale(book: Book): void" vertex="1">
+          <mxGeometry height="110" width="260" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="note_admin" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="Ограничение: {администратор не может выступать в роли покупателя}" vertex="1">
+          <mxGeometry height="50" width="260" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="Transaction" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;i&gt;«record»&lt;/i&gt;&lt;br&gt;&lt;b&gt;Transaction&lt;/b&gt;&lt;hr&gt;+ readerName: string&lt;br&gt;+ productTitle: string&lt;br&gt;+ daysInCart: int&lt;br&gt;+ completed: bool" vertex="1">
+          <mxGeometry height="120" width="260" x="40" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="RecommendationList" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;b&gt;RecommendationList&lt;/b&gt;&lt;hr&gt;- m_ownerName: string&lt;br&gt;- m_books: weak_ptr&amp;lt;Book&amp;gt;[]&lt;hr&gt;+ AddBook(book: shared_ptr&amp;lt;Book&amp;gt;): bool&lt;br&gt;+ Clear(): void&lt;br&gt;+ Print(): void" vertex="1">
+          <mxGeometry height="130" width="260" x="440" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note_rec" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="Ограничение: {нельзя рекомендовать купленную книгу и книгу, снятую с продажи}" vertex="1">
+          <mxGeometry height="60" width="260" x="440" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Shop" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Shop&lt;/b&gt;&lt;hr&gt;- m_catalog: vector&amp;lt;shared_ptr&amp;lt;BaseProduct&amp;gt;&amp;gt;&lt;br&gt;- m_catalogById: map&amp;lt;int, shared_ptr&amp;lt;BaseProduct&amp;gt;&amp;gt;&lt;hr&gt;+ AddProduct(product: shared_ptr&amp;lt;BaseProduct&amp;gt;): void&lt;br&gt;+ PrintSortedByPrice(): void&lt;br&gt;+ PrintAvailableProducts(): void" vertex="1">
+          <mxGeometry height="190" width="260" x="440" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="Sale" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;b&gt;Sale&lt;/b&gt;&lt;hr&gt;- m_product: shared_ptr&amp;lt;BaseProduct&amp;gt;&lt;hr&gt;+ PrintFinalPrice(): void" vertex="1">
+          <mxGeometry height="110" width="260" x="440" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="BaseProduct" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;i&gt;«abstract»&lt;/i&gt;&lt;br&gt;&lt;b&gt;BaseProduct&lt;/b&gt;&lt;hr&gt;- m_id: int&lt;br&gt;- m_title: string&lt;br&gt;- m_price: double&lt;br&gt;# m_author: Author*&lt;hr&gt;+ GetFormat(): string&lt;br&gt;+ Describe(): string&lt;br&gt;+ Clone(): BaseProduct*" vertex="1">
+          <mxGeometry height="170" width="300" x="827" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="PaperBook" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;b&gt;PaperBook&lt;/b&gt;&lt;hr&gt;- m_stock: int&lt;hr&gt;+ GetFormat(): string&lt;br&gt;+ Describe(): string&lt;br&gt;+ Clone(): BaseProduct*&lt;br&gt;+ Sell(quantity: int): void&lt;br&gt;+ IsAvailable(): bool" vertex="1">
+          <mxGeometry height="150" width="300" x="827" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="note_paper" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=14;align=left;spacingLeft=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="Ограничение: {нельзя купить печатную книгу при недостатке экземпляров на складе}" vertex="1">
+          <mxGeometry height="60" width="300" x="827" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="EBook" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;i&gt;«final»&lt;/i&gt;&lt;br&gt;&lt;b&gt;EBook&lt;/b&gt;&lt;hr&gt;- m_fileSizeMb: double&lt;hr&gt;+ GetFormat(): string&lt;br&gt;+ Describe(): string&lt;br&gt;+ Clone(): BaseProduct*&lt;br&gt;+ Sell(quantity: int): void&lt;br&gt;+ IsAvailable(): bool" vertex="1">
+          <mxGeometry height="160" width="190" x="840" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="Author" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;b&gt;Author&lt;/b&gt;&lt;hr&gt;+ name: string&lt;hr&gt;+ Author(name: string)&lt;br&gt;+ ~Author()" vertex="1">
+          <mxGeometry height="100" width="220" x="1280" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="ISellable" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;i&gt;«interface»&lt;/i&gt;&lt;br&gt;&lt;b&gt;ISellable&lt;/b&gt;&lt;hr&gt;+ Sell(quantity: int): void&lt;br&gt;+ IsAvailable(): bool" vertex="1">
+          <mxGeometry height="100" width="240" x="1280" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="OutOfStockException" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingRight=8;spacingTop=6;spacingBottom=6;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;i&gt;«exception»&lt;/i&gt;&lt;br&gt;&lt;b&gt;OutOfStockException&lt;/b&gt;&lt;hr&gt;+ what(): string" vertex="1">
+          <mxGeometry height="90" width="240" x="1280" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="l_note_reader" edge="1" parent="1" source="note_reader" style="endArrow=none;dashed=1;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Reader">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_note_admin" edge="1" parent="1" source="note_admin" style="endArrow=none;dashed=1;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="Administrator">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_note_rec" edge="1" parent="1" source="note_rec" style="endArrow=none;dashed=1;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="RecommendationList">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_note_paper" edge="1" parent="1" source="note_paper" style="endArrow=none;dashed=1;html=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="PaperBook">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reader_rec" edge="1" parent="1" source="Reader" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;endArrow=none;exitX=1;exitY=0.4;entryX=0;entryY=0.5;" target="RecommendationList" value="1 m_recommendations 1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reader_base" edge="1" parent="1" source="Reader" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" target="BaseProduct" value="0..* покупает/оценивает 0..*">
+          <mxGeometry relative="1" x="0.0012" as="geometry">
+            <Array as="points">
+              <mxPoint x="170" y="20" />
+              <mxPoint x="977" y="20" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rec_base" edge="1" parent="1" source="RecommendationList" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" target="BaseProduct" value="0..* m_books 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_base_author" edge="1" parent="1" source="BaseProduct" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=0;endArrow=none;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" target="Author" value="0..* m_author 0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_paper_base" edge="1" parent="1" source="PaperBook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" target="BaseProduct">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_ebook_base" edge="1" parent="1" source="EBook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="BaseProduct">
+          <mxGeometry relative="1" x="0.0044" as="geometry">
+            <Array as="points">
+              <mxPoint x="800" y="545" />
+              <mxPoint x="800" y="160" />
+            </Array>
+            <mxPoint x="860" y="545" as="sourcePoint" />
+            <mxPoint x="840" y="159" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_paper_sell" edge="1" parent="1" source="PaperBook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="ISellable">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1200" y="305" />
+              <mxPoint x="1200" y="220" />
+              <mxPoint x="1280" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ebook_sell" edge="1" parent="1" source="EBook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.8;" target="ISellable">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1030" y="545" />
+              <mxPoint x="1230" y="545" />
+              <mxPoint x="1230" y="250" />
+              <mxPoint x="1280" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_paper_exc" edge="1" parent="1" source="PaperBook" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;exitX=1;exitY=0.7;entryX=0;entryY=0.5;" target="OutOfStockException" value="throws">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_admin_shop" edge="1" parent="1" source="Administrator" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=1;exitY=0.5;entryX=0.01;entryY=0.448;entryDx=0;entryDy=0;entryPerimeter=0;" target="Shop" value="1 управляет 1">
+          <mxGeometry relative="1" x="0.0575" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="355" />
+              <mxPoint x="370" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_shop_base" edge="1" parent="1" source="Shop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;endArrow=none;exitX=1;exitY=0.3;entryX=0;entryY=0.8;" target="BaseProduct" value="1 m_catalog 1..*">
+          <mxGeometry relative="1" x="-0.5362" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="332" />
+              <mxPoint x="750" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_shop_trans" edge="1" parent="1" source="Shop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamondThin;startFill=1;endArrow=none;entryX=1;entryY=0.5;" target="Transaction" value="1 history 0..*">
+          <mxGeometry relative="1" x="-0.5242" as="geometry">
+            <Array as="points">
+              <mxPoint x="320" y="430" />
+              <mxPoint x="320" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sale_base" edge="1" parent="1" source="Sale" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" target="BaseProduct" value="0..* m_product 1">
+          <mxGeometry relative="1" x="0.0021" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="545" />
+              <mxPoint x="770" y="142" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
