@@ -1,51 +1,47 @@
-﻿#include "recommendationlist.hpp"
-#include "book.hpp"
+﻿#include "RecommendationList.hpp"
+#include "BaseProduct.hpp"
 #include <iostream>
+#include <algorithm>
 
 namespace bookstore {
 
-    RecommendationList::RecommendationList() {
-        m_books = std::make_unique<std::weak_ptr<Book>[]>(MAX_SIZE);
-        std::cout << "Рекомендательный список создан (владелец: " << m_ownerName << ")" << std::endl;
+    RecommendationList::RecommendationList(std::string_view ownerName)
+        : m_ownerName{ ownerName } {
     }
-    RecommendationList::RecommendationList(std::string_view ownerName) : m_ownerName{ ownerName } {
-        m_books = std::make_unique<std::weak_ptr<Book>[]>(MAX_SIZE);
-        std::cout << "Рекомендательный список создан (владелец: " << m_ownerName << ")" << std::endl;
-    }
-    bool RecommendationList::AddBook(const std::shared_ptr<Book>& book) {
+
+    bool RecommendationList::AddBook(const std::shared_ptr<BaseProduct>& book) {
         if (!book) return false;
-        if (m_size >= MAX_SIZE) {
-            std::cout << "Ошибка: список заполнен." << std::endl;
-            return false;
-        }
-        if (!book->IsAvailable()) {
-            std::cout << "Ошибка: книга \"" << book->GetTitle() << "\" снята с продажи." << std::endl;
-            return false;
-        }
-        m_books[m_size] = book;
-        m_size++;
+        if (m_books.size() >= MAX_SIZE) return false;
+        if (!book->IsAvailable()) return false;
+        if (Contains(book)) return false;
+
+        m_books.push_back(book);
         return true;
     }
 
-    void RecommendationList::Clear() {
-        m_size = 0;
-    }
-    std::size_t RecommendationList::GetSize() const {
-        return m_size;
+    void RecommendationList::Clear() { m_books.clear(); }
+
+    std::size_t RecommendationList::GetSize() const { return m_books.size(); }
+
+    bool RecommendationList::Contains(const std::shared_ptr<BaseProduct>& book) const {
+        return std::any_of(m_books.begin(), m_books.end(),
+            [&](const auto& w) {
+                auto p = w.lock();
+                return p && p.get() == book.get();
+            });
     }
 
     void RecommendationList::Print() const {
-        if (m_size == 0) {
-            std::cout << "  (рекомендаций нет)" << std::endl;
+        if (m_books.empty()) {
+            std::cout << "  (рекомендаций нет)\n";
             return;
         }
-        for (std::size_t i = 0; i < m_size; ++i) {
-            if (auto book = m_books[i].lock()) {
-                std::cout << "  - " << book->GetTitle() << std::endl;
-            }
-            else {
-                std::cout << "  - [Книга была удалена из памяти]" << std::endl;
+        for (const auto& w : m_books) {
+            if (auto b = w.lock()) {
+                std::cout << "  - " << b->GetTitle()
+                    << " [" << b->GetGenre()->GetName() << "]\n";
             }
         }
     }
+
 }

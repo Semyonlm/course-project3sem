@@ -11,19 +11,13 @@ namespace bookstore {
         std::unique_ptr<IDiscountPolicy> m_policy;
 
     public:
-        Sale(std::shared_ptr<BaseProduct> product, std::unique_ptr<IDiscountPolicy> policy)
-            : m_product{ std::move(product) }, m_policy{ std::move(policy) } {
-        }
+        Sale(std::shared_ptr<BaseProduct> product,
+            std::unique_ptr<IDiscountPolicy> policy);
+        ~Sale() = default;
 
-        void SetPolicy(std::unique_ptr<IDiscountPolicy> policy) {
-            m_policy = std::move(policy);
-        }
-
-        void PrintFinalPrice() const {
-            double finalPrice = m_policy->CalculateDiscount(m_product->GetPrice());
-            std::cout << "Товар: " << m_product->GetTitle()
-                << " | Итоговая цена: " << finalPrice << " руб.\n";
-        }
+        void SetPolicy(std::unique_ptr<IDiscountPolicy> policy);
+        void PrintFinalPrice() const;
+        [[nodiscard]] double FinalPrice() const;
     };
 
-} // namespace bookstore
+}

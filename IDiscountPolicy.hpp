@@ -1,24 +1,34 @@
 ﻿#pragma once
 #include <memory>
-#include <iostream>
+#include <algorithm>
 
 namespace bookstore {
+
     class IDiscountPolicy {
     public:
         virtual ~IDiscountPolicy() = default;
-        [[nodiscard]] virtual double CalculateDiscount(double price) const = 0;
+        [[nodiscard]] virtual double Apply(double basePrice) const = 0;
     };
 
     class NoDiscount final : public IDiscountPolicy {
     public:
-        [[nodiscard]] double CalculateDiscount(double price) const override {
-            return price;
-        }
+        [[nodiscard]] double Apply(double basePrice) const override { return basePrice; }
     };
+
     class StudentDiscount final : public IDiscountPolicy {
     public:
-        [[nodiscard]] double CalculateDiscount(double price) const override {
-            return price * 0.85;
+        [[nodiscard]] double Apply(double basePrice) const override {
+            return basePrice * 0.85;
+        }
+    };
+
+    class PromoDiscount final : public IDiscountPolicy {
+    private:
+        double m_amount;
+    public:
+        explicit PromoDiscount(double amount) : m_amount{ amount } {}
+        [[nodiscard]] double Apply(double basePrice) const override {
+            return std::max(0.0, basePrice - m_amount);
         }
     };
 
