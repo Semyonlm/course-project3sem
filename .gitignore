@@ -1,4 +1,4 @@
-
+*.config
 *.exe
 *.out
 *.app
@@ -27,7 +27,9 @@ CMakeCache.txt
 cmake_install.cmake
 .vs/
 *.vcxproj.user
-
+# NuGet / C++ packages
+packages/
+packages.config
 *.class
 *.jar
 *.war

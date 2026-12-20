@@ -11,8 +11,11 @@ namespace bookstore {
     public:
         Price() = default;
         explicit Price(long long rubles, int kopecks = 0)
-            : m_kopecks{ rubles * 100 + kopecks } {
+            : m_kopecks(rubles * 100 + kopecks) {
         }
+
+        [[nodiscard]] long long Rubles() const { return m_kopecks / 100; }
+        [[nodiscard]] long long TotalKopecks() const { return m_kopecks; }
 
         Price& operator+=(const Price& other) {
             m_kopecks += other.m_kopecks;
@@ -24,15 +27,20 @@ namespace bookstore {
             return left;
         }
 
-        friend Price operator*(const Price& price, int count) {
-            Price result;
-            result.m_kopecks = price.m_kopecks * count;
-            return result;
+        friend Price operator*(const Price& p, int count) {
+            Price r;
+            r.m_kopecks = p.m_kopecks * count;
+            return r;
         }
-        friend std::ostream& operator<<(std::ostream& out, const Price& price) {
-            out << price.m_kopecks / 100 << ","
-                << (price.m_kopecks % 100 < 10 ? "0" : "")
-                << price.m_kopecks % 100 << " руб.";
+
+        friend Price operator*(int count, const Price& p) {
+            return p * count;
+        }
+
+        friend std::ostream& operator<<(std::ostream& out, const Price& p) {
+            out << p.m_kopecks / 100 << ","
+                << (p.m_kopecks % 100 < 10 ? "0" : "")
+                << p.m_kopecks % 100 << " руб.";
             return out;
         }
 
